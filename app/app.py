@@ -347,6 +347,6 @@ elif page == "ℹ️ About":
 st.markdown("---")
 st.markdown("""
 <div style='text-align: center; color: #1f77b4; font-weight: bold; font-size: 1.1rem;'>
-    🚀 STRING CONVERSION FIXED | Batch Upload 100% Working | Copy-Paste Ready
+    STRING CONVERSION FIXED | Batch Upload 100% Working | Copy-Paste Ready
 </div>
 """, unsafe_allow_html=True)
