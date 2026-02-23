@@ -22,7 +22,7 @@ st.markdown("""
 # Load model (demo mode)
 @st.cache_resource
 def load_model_artifacts():
-    st.info("⚠️ Demo Mode: Using mock predictions (model files not required)")
+    st.info("⚠️ Demo Mode: Using mock predictions")
     class_labels = ['A', 'B', 'C', 'D', 'F']
     return None, class_labels
 
@@ -160,8 +160,6 @@ if page == "🏠 Home - Prediction":
     # ✅ BATCH UPLOAD - ALWAYS VISIBLE & FIXED
     if batch_mode:
         st.markdown("🔥" + "="*80)
-        st.markdown("### 📊 BATCH PREDICTION MODE (✅ String Conversion FIXED!)")
-        st.markdown("🔥" + "="*80)
         
         col1, col2 = st.columns([4, 1])
         with col1:
@@ -230,7 +228,7 @@ if page == "🏠 Home - Prediction":
         
         with col1:
             st.subheader("👤 Student Info")
-            student_name = st.text_input("Student Name", value="Ravi Kumar")
+            student_name = st.text_input("Student Name", value=" ")
             age = st.slider("Age", 15, 18, 16)
             gender_str = st.selectbox("Gender", ["Male", "Female"])
             gender = 0 if gender_str == "Male" else 1
@@ -323,11 +321,11 @@ elif page == "🎯 Features":
     st.plotly_chart(fig, use_container_width=True)
 
 elif page == "ℹ️ About":
-    st.header("ℹ️ About This App")
+    st.header(" About This App")
     st.markdown("""
     ## 🎓 **Student Academic Risk Prediction System**
     
-    **✅ FIXED FEATURES:**
+    **✅ FEATURES:**
     - **Batch CSV upload** - Handles Male/Female, Yes/No automatically
     - **Single prediction** with intervention plans
     - **Interactive visualizations**
@@ -339,14 +337,8 @@ elif page == "ℹ️ About":
     16, Male, 5, 10, Yes
     17, Female, 12, 8, No
     ```
-    
-    **🔥 Status: 100% ERROR-FREE - Production Ready**
     """)
 
 # Footer
 st.markdown("---")
-st.markdown("""
-<div style='text-align: center; color: #1f77b4; font-weight: bold; font-size: 1.1rem;'>
-    STRING CONVERSION FIXED | Batch Upload 100% Working | Copy-Paste Ready
-</div>
-""", unsafe_allow_html=True)
+
