@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: student-risk-prediction-app
+    env: python
+    region: ohio  # Faster US deploy
+    plan: free
+    buildCommand: |
+      python -m pip install --upgrade pip
+      pip install "pandas<3.0" "numpy<2.0" -r requirements.txt --only-binary=all
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
