@@ -2,9 +2,9 @@ services:
   - type: web
     name: student-risk-prediction-app
     env: python
-    region: ohio  # Faster US deploy
-    plan: free
+    pythonVersion: "3.11.2025"  # Stable 2026 version
     buildCommand: |
-      python -m pip install --upgrade pip
-      pip install "pandas<3.0" "numpy<2.0" -r requirements.txt --only-binary=all
+      pip install --upgrade pip
+      pip install pandas==2.1.4 numpy==1.26.4 --no-cache-dir
+      pip install -r requirements.txt
     startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
